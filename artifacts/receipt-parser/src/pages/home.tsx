@@ -134,7 +134,7 @@ export default function Home() {
                   <button
                     type="submit"
                     disabled={!text.trim() || isPending}
-                    className="h-10 w-10 rounded-xl bg-gradient-to-b from-[#638dff] to-[#0043fb] flex items-center justify-center text-white shadow-md shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/40 transition-all hover:-translate-y-0.5 active:translate-y-0 active:shadow-md disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:hover:shadow-md"
+                    className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#e879f9] to-[#f97316] flex items-center justify-center text-white shadow-md shadow-fuchsia-500/25 hover:shadow-lg hover:shadow-fuchsia-500/40 transition-all hover:-translate-y-0.5 active:translate-y-0 active:shadow-md disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:hover:shadow-md"
                   >
                     {isPending ? (
                       <Loader2 className="w-5 h-5 animate-spin" />
