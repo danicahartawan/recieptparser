@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "LlamaIndex Receipt Parser"
+version = "1.0.0"
+id = "artifacts/receipt-parser"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22336
+
+[services.development]
+run = "pnpm --filter @workspace/receipt-parser run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/receipt-parser", "run", "build" ]
+publicDir = "artifacts/receipt-parser/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22336"
+BASE_PATH = "/"

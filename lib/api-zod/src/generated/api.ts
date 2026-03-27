@@ -14,3 +14,34 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Parse receipt text and extract structured data
+ * @summary Parse receipt text
+ */
+export const ParseReceiptTextBody = zod.object({
+  text: zod.string().describe("Raw receipt text to parse"),
+});
+
+export const ParseReceiptTextResponse = zod.object({
+  storeName: zod.string().nullish(),
+  storeAddress: zod.string().nullish(),
+  date: zod.string().nullish(),
+  time: zod.string().nullish(),
+  items: zod.array(
+    zod.object({
+      name: zod.string(),
+      quantity: zod.number().nullish(),
+      unitPrice: zod.number().nullish(),
+      totalPrice: zod.number().nullish(),
+    }),
+  ),
+  subtotal: zod.number().nullish(),
+  tax: zod.number().nullish(),
+  tip: zod.number().nullish(),
+  total: zod.number().nullish(),
+  paymentMethod: zod.string().nullish(),
+  currency: zod.string().nullish(),
+  receiptNumber: zod.string().nullish(),
+  rawText: zod.string(),
+});

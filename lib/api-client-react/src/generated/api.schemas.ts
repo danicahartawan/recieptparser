@@ -8,3 +8,35 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface ParseReceiptTextBody {
+  /** Raw receipt text to parse */
+  text: string;
+}
+
+export interface ReceiptItem {
+  name: string;
+  quantity?: number | null;
+  unitPrice?: number | null;
+  totalPrice?: number | null;
+}
+
+export interface ParsedReceipt {
+  storeName?: string | null;
+  storeAddress?: string | null;
+  date?: string | null;
+  time?: string | null;
+  items: ReceiptItem[];
+  subtotal?: number | null;
+  tax?: number | null;
+  tip?: number | null;
+  total?: number | null;
+  paymentMethod?: string | null;
+  currency?: string | null;
+  receiptNumber?: string | null;
+  rawText: string;
+}
+
+export interface ErrorResponse {
+  error: string;
+}

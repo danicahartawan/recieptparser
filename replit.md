@@ -16,6 +16,19 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### `artifacts/receipt-parser` — LlamaIndex Demo Receipt Parser
+React + Vite frontend served at `/`. Copies the Exa Chatbot Demo UI layout with:
+- LlamaIndex branding, clean white minimal design
+- Three example receipt prompt cards (Restaurant, Grocery, Business Expense)
+- Textarea input to paste receipt text
+- Results panel showing parsed receipt data (store, items, totals, payment method)
+- Calls `POST /api/receipts/parse` with `{ text: string }`
+
+Backend route: `artifacts/api-server/src/routes/receipts/index.ts`
+Uses OpenAI `gpt-5.2` via Replit AI Integrations (no user API key needed) with `response_format: json_object` to extract structured receipt data.
+
 ## Structure
 
 ```text

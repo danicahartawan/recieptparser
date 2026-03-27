@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: receipts
+    description: Receipt parsing operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,37 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /receipts/parse:
+    post:
+      operationId: parseReceiptText
+      tags: [receipts]
+      summary: Parse receipt text
+      description: Parse receipt text and extract structured data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ParseReceiptTextBody"
+      responses:
+        "200":
+          description: Parsed receipt data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ParsedReceipt"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +66,79 @@ components:
           type: string
       required:
         - status
-
+    ParseReceiptTextBody:
+      type: object
+      properties:
+        text:
+          type: string
+          description: Raw receipt text to parse
+      required:
+        - text
+    ReceiptItem:
+      type: object
+      properties:
+        name:
+          type: string
+        quantity:
+          type: number
+          nullable: true
+        unitPrice:
+          type: number
+          nullable: true
+        totalPrice:
+          type: number
+          nullable: true
+      required:
+        - name
+    ParsedReceipt:
+      type: object
+      properties:
+        storeName:
+          type: string
+          nullable: true
+        storeAddress:
+          type: string
+          nullable: true
+        date:
+          type: string
+          nullable: true
+        time:
+          type: string
+          nullable: true
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReceiptItem"
+        subtotal:
+          type: number
+          nullable: true
+        tax:
+          type: number
+          nullable: true
+        tip:
+          type: number
+          nullable: true
+        total:
+          type: number
+          nullable: true
+        paymentMethod:
+          type: string
+          nullable: true
+        currency:
+          type: string
+          nullable: true
+        receiptNumber:
+          type: string
+          nullable: true
+        rawText:
+          type: string
+      required:
+        - items
+        - rawText
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error

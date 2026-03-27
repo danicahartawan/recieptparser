@@ -1,0 +1,9 @@
+packages:
+  "framer-motion": "For smooth reveal animations of the receipt results"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility function to efficiently merge Tailwind CSS classes"
+
+images: []
+
+notes:
+  - Assumes @workspace/api-client-react exports useParseReceiptText and the ParsedReceipt schema types.
