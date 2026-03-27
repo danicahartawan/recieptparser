@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { ArrowUp, Loader2, FileText, ExternalLink, Upload } from "lucide-react";
+import { ArrowUp, Loader2, FileText, Upload } from "lucide-react";
+import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "@/components/logo";
 import { ExampleCard } from "@/components/example-card";
@@ -104,15 +105,12 @@ export default function Home() {
     <div className="min-h-screen bg-[#fafbfc] flex flex-col font-sans">
       <header className="w-full px-6 py-4 flex items-center justify-between bg-white border-b border-gray-100 sticky top-0 z-10">
         <Logo />
-        <a
-          href="https://llamaindex.ai"
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="/tutorial"
           className="text-sm font-medium text-gray-600 hover:text-primary transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-md hover:bg-gray-50"
         >
           How It Works
-          <ExternalLink className="w-3.5 h-3.5" />
-        </a>
+        </Link>
       </header>
 
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-20 flex flex-col">
