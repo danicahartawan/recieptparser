@@ -21,6 +21,7 @@ import type {
   HealthStatus,
   ParseReceiptTextBody,
   ParsedReceipt,
+  UploadReceiptFileBody,
 } from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
@@ -193,4 +194,93 @@ export const useParseReceiptText = <
   TContext
 > => {
   return useMutation(getParseReceiptTextMutationOptions(options));
+};
+
+/**
+ * Upload a PDF or image receipt file, extract text with LiteParse, and return structured data
+ * @summary Upload and parse receipt file
+ */
+export const getUploadReceiptFileUrl = () => {
+  return `/api/receipts/upload`;
+};
+
+export const uploadReceiptFile = async (
+  uploadReceiptFileBody: UploadReceiptFileBody,
+  options?: RequestInit,
+): Promise<ParsedReceipt> => {
+  const formData = new FormData();
+  formData.append(`file`, uploadReceiptFileBody.file);
+
+  return customFetch<ParsedReceipt>(getUploadReceiptFileUrl(), {
+    ...options,
+    method: "POST",
+    body: formData,
+  });
+};
+
+export const getUploadReceiptFileMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof uploadReceiptFile>>,
+    TError,
+    { data: BodyType<UploadReceiptFileBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof uploadReceiptFile>>,
+  TError,
+  { data: BodyType<UploadReceiptFileBody> },
+  TContext
+> => {
+  const mutationKey = ["uploadReceiptFile"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof uploadReceiptFile>>,
+    { data: BodyType<UploadReceiptFileBody> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return uploadReceiptFile(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type UploadReceiptFileMutationResult = NonNullable<
+  Awaited<ReturnType<typeof uploadReceiptFile>>
+>;
+export type UploadReceiptFileMutationBody = BodyType<UploadReceiptFileBody>;
+export type UploadReceiptFileMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Upload and parse receipt file
+ */
+export const useUploadReceiptFile = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof uploadReceiptFile>>,
+    TError,
+    { data: BodyType<UploadReceiptFileBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof uploadReceiptFile>>,
+  TError,
+  { data: BodyType<UploadReceiptFileBody> },
+  TContext
+> => {
+  return useMutation(getUploadReceiptFileMutationOptions(options));
 };

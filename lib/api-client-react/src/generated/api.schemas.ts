@@ -35,8 +35,15 @@ export interface ParsedReceipt {
   currency?: string | null;
   receiptNumber?: string | null;
   rawText: string;
+  /** AI-generated reimbursement request email body */
+  reimbursementEmail?: string | null;
 }
 
 export interface ErrorResponse {
   error: string;
 }
+
+export type UploadReceiptFileBody = {
+  /** PDF or image file to parse */
+  file: Blob;
+};

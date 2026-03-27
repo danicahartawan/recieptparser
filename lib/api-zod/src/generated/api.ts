@@ -44,4 +44,43 @@ export const ParseReceiptTextResponse = zod.object({
   currency: zod.string().nullish(),
   receiptNumber: zod.string().nullish(),
   rawText: zod.string(),
+  reimbursementEmail: zod
+    .string()
+    .nullish()
+    .describe("AI-generated reimbursement request email body"),
+});
+
+/**
+ * Upload a PDF or image receipt file, extract text with LiteParse, and return structured data
+ * @summary Upload and parse receipt file
+ */
+export const UploadReceiptFileBody = zod.object({
+  file: zod.instanceof(File).describe("PDF or image file to parse"),
+});
+
+export const UploadReceiptFileResponse = zod.object({
+  storeName: zod.string().nullish(),
+  storeAddress: zod.string().nullish(),
+  date: zod.string().nullish(),
+  time: zod.string().nullish(),
+  items: zod.array(
+    zod.object({
+      name: zod.string(),
+      quantity: zod.number().nullish(),
+      unitPrice: zod.number().nullish(),
+      totalPrice: zod.number().nullish(),
+    }),
+  ),
+  subtotal: zod.number().nullish(),
+  tax: zod.number().nullish(),
+  tip: zod.number().nullish(),
+  total: zod.number().nullish(),
+  paymentMethod: zod.string().nullish(),
+  currency: zod.string().nullish(),
+  receiptNumber: zod.string().nullish(),
+  rawText: zod.string(),
+  reimbursementEmail: zod
+    .string()
+    .nullish()
+    .describe("AI-generated reimbursement request email body"),
 });

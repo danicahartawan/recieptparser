@@ -11,3 +11,4 @@ export * from "./healthStatus";
 export * from "./parsedReceipt";
 export * from "./parseReceiptTextBody";
 export * from "./receiptItem";
+export * from "./uploadReceiptFileBody";

@@ -57,6 +57,44 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /receipts/upload:
+    post:
+      operationId: uploadReceiptFile
+      tags: [receipts]
+      summary: Upload and parse receipt file
+      description: Upload a PDF or image receipt file, extract text with LiteParse, and return structured data
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: PDF or image file to parse
+              required:
+                - file
+      responses:
+        "200":
+          description: Parsed receipt data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ParsedReceipt"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -132,6 +170,10 @@ components:
           nullable: true
         rawText:
           type: string
+        reimbursementEmail:
+          type: string
+          nullable: true
+          description: AI-generated reimbursement request email body
       required:
         - items
         - rawText

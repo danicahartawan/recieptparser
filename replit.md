@@ -19,15 +19,25 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ## Artifacts
 
 ### `artifacts/receipt-parser` — LlamaIndex Demo Receipt Parser
-React + Vite frontend served at `/`. Copies the Exa Chatbot Demo UI layout with:
+React + Vite frontend served at `/`. Features:
 - LlamaIndex branding, clean white minimal design
-- Three example receipt prompt cards (Restaurant, Grocery, Business Expense)
-- Textarea input to paste receipt text
+- **Drag-and-drop file upload zone** (PDF, PNG, JPG, WEBP) with click-to-browse fallback
+- **Tabbed UI**: "Upload File" tab (default) and "Paste Text" fallback tab
+- Three example receipt prompt cards (Restaurant, Grocery, Business Expense) shown in text tab
 - Results panel showing parsed receipt data (store, items, totals, payment method)
-- Calls `POST /api/receipts/parse` with `{ text: string }`
+- **Reimbursement Request Email panel** below receipt results with copy-to-clipboard button
 
-Backend route: `artifacts/api-server/src/routes/receipts/index.ts`
-Uses OpenAI `gpt-5.2` via Replit AI Integrations (no user API key needed) with `response_format: json_object` to extract structured receipt data.
+Backend routes: `artifacts/api-server/src/routes/receipts/index.ts`
+- `POST /api/receipts/parse` — accepts `{ text: string }`, returns `ParsedReceipt`
+- `POST /api/receipts/upload` — accepts multipart `file` field (PDF/image), uses `@llamaindex/liteparse` to extract text, then AI parses it
+Both endpoints return `ParsedReceipt` which includes a `reimbursementEmail` field (AI-generated).
+
+Uses OpenAI `gpt-5.2` via Replit AI Integrations (no user API key needed) with `response_format: json_object` to extract structured receipt data and generate the reimbursement email.
+
+Key packages:
+- `@llamaindex/liteparse` — PDF/image text extraction (externalized from esbuild bundle)
+- `multer` — multipart form handling for file uploads
+- `sharp`, `tesseract.js` — native dependencies of liteparse (added to `onlyBuiltDependencies` in `pnpm-workspace.yaml`)
 
 ## Structure
 

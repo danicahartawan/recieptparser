@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Store, Calendar, CreditCard, Receipt as ReceiptIcon, MapPin } from "lucide-react";
 import type { ParsedReceipt } from "@workspace/api-client-react";
+import { ReimbursementEmailPanel } from "@/components/reimbursement-email-panel";
 
 interface ReceiptResultProps {
   data: ParsedReceipt;
@@ -129,6 +130,10 @@ export function ReceiptResult({ data, onReset }: ReceiptResultProps) {
           )}
         </div>
       </div>
+
+      {data.reimbursementEmail && (
+        <ReimbursementEmailPanel email={data.reimbursementEmail} />
+      )}
 
       <div className="mt-8 text-center pb-12">
         <button

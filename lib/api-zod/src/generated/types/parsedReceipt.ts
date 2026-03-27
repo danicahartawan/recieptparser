@@ -21,4 +21,6 @@ export interface ParsedReceipt {
   currency?: string | null;
   receiptNumber?: string | null;
   rawText: string;
+  /** AI-generated reimbursement request email body */
+  reimbursementEmail?: string | null;
 }
