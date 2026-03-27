@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { ArrowRight, Check, Copy } from "lucide-react";
+import { Check, Copy, ArrowLeft } from "lucide-react";
 import { Logo } from "@/components/logo";
 
 const STEPS = [
@@ -28,7 +28,7 @@ const extractedText = result.text ?? "";`,
     number: 3,
     title: "Parse with OpenAI structured extraction",
     description:
-      "Send the extracted text to OpenAI with a system prompt that defines the exact JSON schema you want back. Using `response_format: { type: \"json_object\" }` guarantees a machine-readable response.",
+      'Send the extracted text to OpenAI with a system prompt that defines the exact JSON schema you want back. Using `response_format: { type: "json_object" }` guarantees a machine-readable response.',
     code: `import OpenAI from "openai";
 
 const openai = new OpenAI();
@@ -69,6 +69,26 @@ console.log(parsed.reimbursementEmail);
   },
 ];
 
+function buildLLMContent(): string {
+  const lines: string[] = [
+    "LlamaIndex Receipt Parser — How It Works",
+    "AI receipt parser powered by LlamaIndex",
+    "",
+    "A step-by-step walkthrough of the real code powering this parser — from file upload to structured JSON output.",
+    "",
+  ];
+  for (const step of STEPS) {
+    lines.push(`Step ${step.number}: ${step.title}`);
+    lines.push(step.description);
+    lines.push("");
+    lines.push("```");
+    lines.push(step.code);
+    lines.push("```");
+    lines.push("");
+  }
+  return lines.join("\n");
+}
+
 function CodeBlock({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
 
@@ -106,76 +126,121 @@ function CodeBlock({ code }: { code: string }) {
 }
 
 export default function Tutorial() {
+  const [copiedLLM, setCopiedLLM] = useState(false);
+
+  const handleCopyForLLM = () => {
+    navigator.clipboard.writeText(buildLLMContent()).then(() => {
+      setCopiedLLM(true);
+      setTimeout(() => setCopiedLLM(false), 2000);
+    });
+  };
+
   return (
-    <div className="min-h-screen bg-[#fafbfc] flex flex-col font-sans">
+    <div className="min-h-screen bg-white flex flex-col font-sans">
       {/* Header */}
       <header className="w-full px-6 py-4 flex items-center justify-between bg-white border-b border-gray-100 sticky top-0 z-10">
         <Link href="/">
           <Logo />
         </Link>
-        <Link
-          href="/tutorial"
-          className="text-sm font-medium text-primary transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-gray-50"
-        >
-          How It Works
-        </Link>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={handleCopyForLLM}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-[13px] font-medium text-gray-700 hover:border-gray-300 hover:bg-gray-50 transition-all"
+          >
+            {copiedLLM ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-green-500" />
+                <span className="text-green-600">Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-3.5 h-3.5" />
+                <span>Copy for LLM</span>
+              </>
+            )}
+          </button>
+          <Link href="/">
+            <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-[13px] font-medium text-gray-700 hover:border-gray-300 hover:bg-gray-50 transition-all">
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Back to Parser
+            </button>
+          </Link>
+        </div>
       </header>
 
-      <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-16 md:py-24 flex flex-col">
-        {/* Hero */}
-        <div className="text-center mb-16">
-          <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-fuchsia-100 to-orange-100 text-fuchsia-700 mb-4 tracking-wide uppercase">
-            How It Works
-          </span>
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-gray-900 mb-5 tracking-tight">
-            From receipt to reimbursement
-            <br />
-            <span className="bg-gradient-to-r from-[#e879f9] to-[#f97316] bg-clip-text text-transparent">
-              in seconds
-            </span>
+      <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-14 flex flex-col">
+        {/* Hero — clean and simple */}
+        <div className="mb-12">
+          <h1 className="font-display text-4xl md:text-5xl font-bold text-gray-900 mb-3 tracking-tight">
+            Receipt Parser
           </h1>
-          <p className="text-lg text-gray-500 max-w-xl mx-auto leading-relaxed">
-            A step-by-step walkthrough of the real code powering this parser —
-            from file upload to structured JSON output.
+          <p className="text-lg text-gray-500">
+            AI receipt parser powered by LlamaIndex
           </p>
         </div>
 
-        {/* Steps */}
-        <div className="flex flex-col gap-12 mb-16">
-          {STEPS.map((step, index) => (
-            <div key={step.number} className="flex gap-6">
-              {/* Number + connector */}
-              <div className="flex flex-col items-center shrink-0">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#e879f9] to-[#f97316] flex items-center justify-center shadow-md shadow-fuchsia-200/60 text-white font-bold text-sm shrink-0">
-                  {step.number}
-                </div>
-                {index < STEPS.length - 1 && (
-                  <div className="w-px flex-1 mt-3 bg-gradient-to-b from-fuchsia-200 to-orange-200 min-h-[32px]" />
-                )}
-              </div>
-
-              {/* Content */}
-              <div className="flex-1 min-w-0 pb-2">
-                <h2 className="text-xl font-bold text-gray-900 mb-2 mt-1.5">
-                  {step.title}
-                </h2>
-                <p className="text-gray-500 leading-relaxed text-[15px] mb-4">
-                  {step.description}
-                </p>
-                <CodeBlock code={step.code} />
-              </div>
-            </div>
-          ))}
+        {/* Why section */}
+        <div className="mb-12">
+          <h2 className="text-xl font-bold text-gray-900 mb-3">
+            Why LlamaIndex for receipt parsing?
+          </h2>
+          <p className="text-gray-600 mb-4 leading-relaxed">
+            Whether you are processing business expenses, grocery bills, or
+            restaurant receipts, combining LiteParse with a structured LLM
+            extraction gives you:
+          </p>
+          <ol className="space-y-2 text-gray-600">
+            <li className="flex gap-2">
+              <span className="text-gray-400 shrink-0">1.</span>
+              <span><strong className="text-gray-800">OCR built-in</strong>: LiteParse extracts text from PDFs and images automatically</span>
+            </li>
+            <li className="flex gap-2">
+              <span className="text-gray-400 shrink-0">2.</span>
+              <span><strong className="text-gray-800">Structured output</strong>: GPT returns clean JSON with every field you need</span>
+            </li>
+            <li className="flex gap-2">
+              <span className="text-gray-400 shrink-0">3.</span>
+              <span><strong className="text-gray-800">Any format</strong>: Works on crumpled photos, scanned PDFs, and plain text receipts</span>
+            </li>
+            <li className="flex gap-2">
+              <span className="text-gray-400 shrink-0">4.</span>
+              <span><strong className="text-gray-800">Ready for automation</strong>: Output includes a draft reimbursement email, ready to send</span>
+            </li>
+          </ol>
         </div>
 
-        {/* CTA */}
-        <div className="text-center">
-          <Link href="/">
-            <button className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-br from-[#e879f9] to-[#f97316] text-white font-semibold text-[15px] shadow-md shadow-fuchsia-500/25 hover:shadow-lg hover:shadow-fuchsia-500/40 transition-all hover:-translate-y-0.5 active:translate-y-0 active:shadow-md">
-              Try it now
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </Link>
+        {/* Divider */}
+        <div className="border-t border-gray-100 mb-12" />
+
+        {/* Steps */}
+        <div className="mb-4">
+          <h2 className="text-xl font-bold text-gray-900 mb-8">Get Started</h2>
+          <div className="flex flex-col gap-10">
+            {STEPS.map((step, index) => (
+              <div key={step.number} className="flex gap-5">
+                {/* Number + connector */}
+                <div className="flex flex-col items-center shrink-0">
+                  <div className="w-9 h-9 rounded-full bg-[#d946ef] flex items-center justify-center text-white font-bold text-sm shrink-0">
+                    {step.number}
+                  </div>
+                  {index < STEPS.length - 1 && (
+                    <div className="w-px flex-1 mt-3 bg-gray-200 min-h-[32px]" />
+                  )}
+                </div>
+
+                {/* Content */}
+                <div className="flex-1 min-w-0 pb-2">
+                  <h3 className="text-lg font-bold text-gray-900 mb-1.5 mt-1">
+                    {step.title}
+                  </h3>
+                  <p className="text-gray-500 leading-relaxed text-[15px] mb-4">
+                    {step.description}
+                  </p>
+                  <CodeBlock code={step.code} />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </main>
     </div>
